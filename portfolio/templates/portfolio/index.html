@@ -1,0 +1,446 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Renquiel R. Cator — Personal Portfolio</title>
+  <meta name="description" content="Personal portfolio of Renquiel R. Cator, Bachelor of Science in Computer Science student.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <!-- macOS-inspired subtle boot/loading bar -->
+  <div id="macos-loader" class="macos-loader" aria-hidden="true">
+    <div class="loader-pill glass-panel">
+      <span class="loader-dot"></span>
+      <span class="loader-text">RenquielOS</span>
+      <div class="loader-track"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Ambient background lighting -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Floating macOS-inspired Navigation -->
+  <header class="nav-wrapper">
+    <nav class="floating-nav glass-panel" aria-label="Primary Navigation">
+      <a href="#home" class="nav-brand">
+        <span class="brand-dots" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-amber"></span>
+          <span class="dot dot-green"></span>
+        </span>
+        <span class="brand-name">Renquiel</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#hobbies" class="nav-link" data-section="hobbies">Hobbies</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color scheme">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+          <span class="visually-hidden theme-label-light">Switch to light theme</span>
+          <span class="visually-hidden theme-label-dark">Switch to dark theme</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME / HERO SECTION -->
+    <section id="home" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal-up">
+          <div class="status-pill glass-chip">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>Bachelor of Science in Computer Science Student</span>
+          </div>
+          <h1 class="hero-title">
+            Hi, I’m <span class="serif-italic">Renquiel R. Cator</span>
+          </h1>
+          <div class="hero-bio">
+            <p>
+              Hi! I’m Renquiel R. Cator, a Bachelor of Science in Computer Science student who enjoys learning new things, exploring my interests, and developing my skills.
+            </p>
+            <p>
+              I am someone who values learning, creativity, and personal growth. I enjoy spending my free time listening to music, watching movies, and exploring new places. I believe that every experience teaches us something valuable and helps us become better individuals.
+            </p>
+            <p>
+              As a student, my goal is to improve my knowledge, gain more experience, and develop skills that will help me achieve my dreams in the future.
+            </p>
+          </div>
+          <div class="hero-cta">
+            <a href="#about" class="btn btn-primary">Explore My Portfolio</a>
+            <a href="#contact" class="btn btn-glass">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-up">
+          <div class="macos-window glass-panel profile-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="window-title">renquiel_profile.jpg</span>
+            </div>
+            <div class="profile-frame">
+              <img src="{% static 'images/profile.jpg' %}" alt="Portrait of Renquiel R. Cator" class="profile-img" width="420" height="420">
+            </div>
+          </div>
+
+          <!-- Floating macOS Widgets -->
+          <div class="floating-widget widget-music glass-panel" aria-hidden="true">
+            <div class="widget-icon">♫</div>
+            <div class="widget-info">
+              <span class="widget-label">Currently Vibing</span>
+              <span class="widget-value">Chill &amp; Lo-Fi</span>
+            </div>
+            <div class="mini-bars">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="floating-widget widget-degree glass-panel" aria-hidden="true">
+            <div class="widget-icon">⌘</div>
+            <div class="widget-info">
+              <span class="widget-label">Program</span>
+              <span class="widget-value">BS Computer Science</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">01 · About Me</span>
+          <h2 class="section-title">Curiosity, Creativity &amp; <span class="serif-italic">Personal Growth</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-panel editorial-card reveal-up">
+            <p class="lead-paragraph">
+              I am a Bachelor of Science in Computer Science student who enjoys learning new things, exploring my interests, and developing my skills.
+            </p>
+            <p>
+              I value learning, creativity, and personal growth. I believe that every experience teaches us something valuable and helps us become better individuals.
+            </p>
+            <p>
+              My goal as a student is to continuously improve my knowledge, gain more experience, and develop the skills that will help me achieve my dreams in the future.
+            </p>
+          </article>
+
+          <div class="about-cards reveal-up">
+            <div class="glass-panel info-card">
+              <span class="info-badge">Education</span>
+              <h3>Bachelor of Science in Computer Science</h3>
+              <p>Building a strong foundation in computing, problem-solving, and web technologies.</p>
+            </div>
+            <div class="glass-panel info-card">
+              <span class="info-badge">Interests &amp; Passions</span>
+              <h3>Design, Web &amp; Everyday Creativity</h3>
+              <p>Exploring web development, digital design, music, cinema, cooking, and gaming.</p>
+            </div>
+            <div class="glass-panel info-card">
+              <span class="info-badge">Aspirations</span>
+              <h3>Continuous Improvement</h3>
+              <p>Gaining hands-on experience and developing skills that shape a meaningful future.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBBIES SECTION -->
+    <section id="hobbies" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">02 · Hobbies</span>
+          <h2 class="section-title">Things I <span class="serif-italic">Enjoy</span></h2>
+        </div>
+
+        <div class="hobbies-grid">
+          <!-- 01. Listening to Music -->
+          <article class="hobby-card glass-panel hobby-music reveal-up">
+            <div class="hobby-media">
+              <img src="{% static 'images/hobby-music.jpg' %}" alt="Headphones and vinyl record in warm sunlight" loading="lazy">
+              <span class="hobby-num">01</span>
+              <div class="audio-visualizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="hobby-body">
+              <h3>Listening to Music</h3>
+              <p>
+                Listening to music is one of my favorite hobbies. I enjoy listening to different kinds of songs because music helps me relax, improve my mood, and enjoy my free time.
+              </p>
+            </div>
+          </article>
+
+          <!-- 02. Watching Movies -->
+          <article class="hobby-card glass-panel hobby-movies reveal-up">
+            <div class="hobby-media">
+              <img src="{% static 'images/hobby-movies.jpg' %}" alt="Cozy cinematic movie night setup" loading="lazy">
+              <span class="hobby-num">02</span>
+              <span class="film-tag" aria-hidden="true">CINEMA</span>
+            </div>
+            <div class="hobby-body">
+              <h3>Watching Movies</h3>
+              <p>
+                I enjoy watching movies during my free time. It allows me to explore different stories, learn new things, and experience different emotions through films. It is also a fun way to relax and entertain myself.
+              </p>
+            </div>
+          </article>
+
+          <!-- 03. Cooking -->
+          <article class="hobby-card glass-panel hobby-cooking reveal-up">
+            <div class="hobby-media">
+              <img src="{% static 'images/hobby-cooking.jpg' %}" alt="Homemade dish in ceramic bowl on wooden table" loading="lazy">
+              <span class="hobby-num">03</span>
+              <span class="recipe-tag" aria-hidden="true">KITCHEN</span>
+            </div>
+            <div class="hobby-body">
+              <h3>Cooking</h3>
+              <p>
+                Cooking is one of my favorite hobbies. I enjoy preparing different dishes and trying new recipes because it helps me relax, be creative, and enjoy my free time. Cooking also allows me to share delicious food with my family and friends, and it teaches me patience and responsibility.
+              </p>
+            </div>
+          </article>
+
+          <!-- 04. Playing Online Games -->
+          <article class="hobby-card glass-panel hobby-games reveal-up">
+            <div class="hobby-media">
+              <img src="{% static 'images/hobby-games.jpg' %}" alt="Modern minimalist gaming desk setup" loading="lazy">
+              <span class="hobby-num">04</span>
+              <span class="game-tag" aria-hidden="true">ONLINE</span>
+            </div>
+            <div class="hobby-body">
+              <h3>Playing Online Games</h3>
+              <p>
+                Playing online games is one of my favorite hobbies. I enjoy playing different kinds of games because it helps me relax, have fun, and spend time with my friends. It also improves my focus, teamwork, and problem-solving skills, and allows me to enjoy my free time in an exciting way.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">03 · Skills</span>
+          <h2 class="section-title">What I <span class="serif-italic">Can Do</span></h2>
+          <p class="section-subtitle">Developing abilities, technical interests, and personal strengths I continue to grow.</p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="glass-panel skill-window reveal-up">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="window-title">Technical Skills &amp; Interests</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-meta"><span>Basic Computer Skills</span><span class="skill-stage">Foundation</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 75%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Computer Literacy</span><span class="skill-stage">Foundation</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 78%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Interest in Programming</span><span class="skill-stage">Exploring</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 65%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Interest in Web Development</span><span class="skill-stage">Exploring</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 68%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>HTML</span><span class="skill-stage">Developing</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 70%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>JavaScript</span><span class="skill-stage">Learning</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 55%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Django</span><span class="skill-stage">Learning</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 58%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Figma</span><span class="skill-stage">Developing</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 65%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Adobe Photoshop</span><span class="skill-stage">Developing</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 62%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel skill-window reveal-up">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="window-title">Personal Skills</span>
+            </div>
+            <div class="personal-skills-grid">
+              <div class="personal-chip">Creativity</div>
+              <div class="personal-chip">Communication</div>
+              <div class="personal-chip">Problem-Solving</div>
+              <div class="personal-chip">Time Management</div>
+              <div class="personal-chip">Adaptability</div>
+              <div class="personal-chip">Teamwork</div>
+              <div class="personal-chip">Willingness to Learn</div>
+              <div class="personal-chip">Personal Development</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT OVERVIEW SECTION -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="glass-panel overview-card reveal-up">
+          <div class="overview-badge">Project Overview</div>
+          <h2 class="section-title">About This <span class="serif-italic">Portfolio</span></h2>
+          <p>
+            The Personal Portfolio Website is created to introduce Renquiel R. Cator and showcase her personal information, educational background, hobbies, and skills.
+          </p>
+          <p>
+            This website will serve as an online portfolio where visitors can learn more about the owner. It is designed to present information in a simple, organized, and attractive way while also demonstrating basic knowledge of web design and development.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">04 · Contact</span>
+          <h2 class="section-title">Let’s <span class="serif-italic">Connect</span></h2>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="glass-panel contact-info-card reveal-up">
+            <h3>Owner Information</h3>
+            <dl class="owner-details">
+              <div><dt>Name</dt><dd>Renquiel R. Cator</dd></div>
+              <div><dt>Course</dt><dd>Bachelor of Science in Computer Science</dd></div>
+              <div><dt>Portfolio Type</dt><dd>Personal Student Portfolio</dd></div>
+              <div><dt>Design Tools</dt><dd>Figma and Adobe Photoshop</dd></div>
+              <div><dt>Development Tools</dt><dd>Django, JavaScript, and HTML</dd></div>
+              <div>
+                <dt>Contact Number</dt>
+                <dd><a href="tel:09095229540" class="contact-link">09095229540</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:crenquiel@gmail.com" class="contact-link">crenquiel@gmail.com</a></dd>
+              </div>
+            </dl>
+          </aside>
+
+          <div class="glass-panel contact-form-card reveal-up">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="window-title">New Message — Mail</span>
+            </div>
+
+            {% if messages %}
+              <div class="django-messages" role="status">
+                {% for message in messages %}
+                  <div class="toast toast-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div id="form-toast" class="toast" hidden role="status"></div>
+
+            <form id="contact-form" method="post" action="{% url 'portfolio:home' %}#contact" novalidate>
+              {% csrf_token %}
+              <div class="form-row">
+                <div class="field">
+                  <label for="id_name">Name</label>
+                  {{ form.name }}
+                  <div id="name-error" class="error-msg">Please enter your name.</div>
+                </div>
+                <div class="field">
+                  <label for="id_email">Email</label>
+                  <span id="email-hint" class="hint">Format: you@example.com</span>
+                  {{ form.email }}
+                  <div id="email-error" class="error-msg">Enter a valid email address (e.g. you@example.com).</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="id_subject">Subject</label>
+                {{ form.subject }}
+                <div id="subject-error" class="error-msg">Please enter a subject.</div>
+              </div>
+              <div class="field">
+                <label for="id_message">Message</label>
+                {{ form.message }}
+                <div id="message-error" class="error-msg">Please write a message (at least 10 characters).</div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                <span class="btn-text">Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Renquiel R. Cator. Crafted with Django &amp; Liquid Glass aesthetics.</p>
+      <button type="button" id="back-to-top" class="back-to-top glass-chip" aria-label="Back to top">↑ Top</button>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>
